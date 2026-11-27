@@ -627,7 +627,6 @@ option {
 
 [type=email],
 [type=number],
-[type=search],
 [type=tel],
 [type=text],
 [type=url],
@@ -839,111 +838,6 @@ textarea {
 	&:focus-within {
 		&>img {
 			transform: rotate(5deg);
-		}
-	}
-}
-
-.search {
-	margin-right: 1.5rem;
-	order: 2;
-	text-align: right;
-	z-index: 99;
-
-	@media all and (min-width:56.25em) {
-		margin: 0 0 0 1.5rem;
-		order: 3
-	}
-
-	.search__btn {
-		border: none;
-		background: 0 0 !important;
-		box-shadow: none !important;
-		margin-bottom: 0;
-		padding-right: 0;
-		padding-left: 0;
-		width: auto;
-
-		&:focus,
-		&:hover {
-			transform: translateY(0);
-
-			&>svg {
-				fill: var(--link-color)
-			}
-		}
-
-		&>svg {
-			display: inline-block;
-			fill: var(--neutral-6);
-			transition: all .24s ease;
-			vertical-align: middle
-		}
-	}
-
-	.search__input {
-		background: 0 0;
-		border: none;
-		font-size: .8888888889rem;
-		padding: 0 1rem 0 0;
-		width: 100%;
-
-		@media all and (min-width:37.5em) {
-			min-width: 18rem
-		}
-
-		&:focus {
-			color: var(--neutral-9);
-
-			&::placeholder {
-				color: var(--neutral-4) !important;
-				opacity: .66
-			}
-		}
-	}
-
-	.search__form {
-		align-items: center;
-		display: flex;
-		justify-content: space-between
-	}
-
-	.search__button {
-		box-shadow: unset;
-		width: auto !important;
-
-		&:focus,
-		&:hover {
-			transform: translateY(0)
-		}
-	}
-
-	.search__overlay {
-		background: var(--neutral-1);
-		border-radius: var(--border-radius);
-		border: 2px solid var(--neutral-2);
-		left: 0;
-		opacity: 0;
-		padding: calc(var(--baseline) * 1.5) calc(var(--baseline) * 1.5) calc(var(--baseline) * 1.5) calc(var(--baseline) * 4);
-		position: absolute;
-		right: 0;
-		top: 0;
-		transition: all .24s ease-out;
-		visibility: hidden;
-		z-index: 100;
-
-		@media all and (min-width:56.25em) {
-			background: var(--neutral-1);
-			border: none;
-			left: auto;
-			top: var(--navbar-height);
-			transform: translateY(calc(var(--baseline) * -3))
-		}
-
-		&.expanded {
-			transform: translateY(0);
-			opacity: 1;
-			display: block;
-			visibility: visible
 		}
 	}
 }

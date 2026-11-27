@@ -425,7 +425,7 @@
 	 * Run menu scripts
 	 */
 	init();
-})(window.publiiThemeMenuConfig);
+})(window.themeMenuConfig);
 
 /**
  * Basic HTML sanitizer to allow safe formatting tags
@@ -619,35 +619,6 @@ if (backToTopButton) {
 		}
 	}
 })();
-
-// Search
-const searchButton = document.querySelector('.js-search-btn');
-const searchOverlay = document.querySelector('.js-search-overlay');
-const searchInput = document.querySelector('.search__input');
-
-if (searchButton && searchOverlay) {
-	searchButton.addEventListener('click', (e) => {
-		e.stopPropagation();
-		searchOverlay.classList.toggle('expanded');
-
-		if (searchInput) {
-			setTimeout(() => {
-				if (searchOverlay.classList.contains('expanded')) {
-					searchInput.focus();
-				}
-			}, 60);
-		}
-	});
-
-	searchOverlay.addEventListener('click', (e) => {
-		e.stopPropagation();
-	});
-
-	document.body.addEventListener('click', () => {
-		searchOverlay.classList.remove('expanded');
-	});
-}
-
 
 /**
  * Layout switcher
