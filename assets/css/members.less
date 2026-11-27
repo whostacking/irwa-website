@@ -204,9 +204,9 @@
 .modal-header-grid {
     display: grid;
     grid-template-columns: 1fr 200px;
-    grid-template-rows: auto auto auto;
+    grid-template-rows: 1fr auto;
     gap: 20px;
-    grid-template-areas: "desc meta";
+    grid-template-areas: "desc desc" "meta meta";
     flex: 1;
 }
 
@@ -239,8 +239,9 @@
 .modal-meta-area {
     grid-area: meta;
     display: flex;
-    flex-direction: column;
-    gap: 15px;
+    flex-direction: row;
+    gap: 2rem;
+    margin-bottom: .5rem;
 }
 
 .meta-item {

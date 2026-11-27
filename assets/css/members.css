@@ -7,9 +7,11 @@
   margin-top: 1rem;
 }
 .member-box {
-  background: linear-gradient(to bottom, oklch(0.6653 0.2227 260), oklch(0.4724 0.1604 260));
+  background: linear-gradient(to bottom, oklch(0.634 0.2227 260), oklch(0.36 0.1604 260));
   box-shadow: 0 8px 20px -3px oklch(from #000 l c h / 0.12);
-  border: 1px solid oklch(0.4724 0.1604 260);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* border: 1px solid oklch(0.4724 0.1604 @hue); */
+  border-radius: 0.5rem;
   color: #fff;
   cursor: pointer;
   display: inline-flex;
@@ -42,7 +44,7 @@
 }
 .member-box:hover {
   color: #fff;
-  background: linear-gradient(to bottom, oklch(0.8198 0.2429 260), oklch(0.6172 0.2099 260));
+  background: linear-gradient(to bottom, oklch(0.5198 0.2429 260), oklch(0.6 0.2099 260));
   box-shadow: 0 12px 20px 0 oklch(from #000 l c h / 0.12);
   text-decoration: none;
 }
@@ -229,9 +231,9 @@
 .modal-header-grid {
   display: grid;
   grid-template-columns: 1fr 200px;
-  grid-template-rows: auto auto auto;
+  grid-template-rows: 1fr auto;
   gap: 20px;
-  grid-template-areas: "desc meta";
+  grid-template-areas: "desc desc" "meta meta";
   flex: 1;
 }
 .modal-header-grid.no-meta {
@@ -259,8 +261,9 @@
 .modal-meta-area {
   grid-area: meta;
   display: flex;
-  flex-direction: column;
-  gap: 15px;
+  flex-direction: row;
+  gap: 2rem;
+  margin-bottom: 0.5rem;
 }
 .meta-item {
   display: flex;
@@ -320,9 +323,11 @@
   transform: scale(1.1);
 }
 .btn-site-link {
-  background: linear-gradient(to bottom, oklch(0.6653 0.2227 142.5), oklch(0.4724 0.1604 142.5));
+  background: linear-gradient(to bottom, oklch(0.634 0.2227 142.5), oklch(0.36 0.1604 142.5));
   box-shadow: 0 8px 20px -3px oklch(from #000 l c h / 0.12);
-  border: 1px solid oklch(0.4724 0.1604 142.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* border: 1px solid oklch(0.4724 0.1604 @hue); */
+  border-radius: 0.5rem;
   color: #fff;
   cursor: pointer;
   display: inline-flex;
@@ -349,7 +354,7 @@
 }
 .btn-site-link:hover {
   color: #fff;
-  background: linear-gradient(to bottom, oklch(0.8198 0.2429 142.5), oklch(0.6172 0.2099 142.5));
+  background: linear-gradient(to bottom, oklch(0.5198 0.2429 142.5), oklch(0.6 0.2099 142.5));
   box-shadow: 0 12px 20px 0 oklch(from #000 l c h / 0.12);
   text-decoration: none;
 }

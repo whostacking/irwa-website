@@ -335,7 +335,7 @@
 /* palette */
 :root {
   --social-icon-filter: invert(1) brightness(0.8);
-  --primary-base: #669cff;
+  --primary-base: #4184ff;
   --primary-1: #151C29;
   --primary-2: #161F2F;
   --primary-3: #162B52;
@@ -365,15 +365,15 @@
   --tertiary-7: #1D6D2C;
   --tertiary-8: #74D07D;
   --tertiary-9: #AEF7B3;
-  --neutral-base: #1C1C1A;
-  --neutral-1: #232321;
-  --neutral-2: #2C2C28;
-  --neutral-3: #32322F;
-  --neutral-4: #383835;
-  --neutral-5: #40403D;
-  --neutral-6: #5a5a57;
-  --neutral-7: #50504d;
-  --neutral-8: #B4B4B0;
+  --neutral-base: #0e0e0e;
+  --neutral-1: #1c1c1a;
+  --neutral-2: #252521;
+  --neutral-3: #242422;
+  --neutral-4: #2a2a27;
+  --neutral-5: #2d2d2b;
+  --neutral-6: #4b4b48;
+  --neutral-7: #3a3a38;
+  --neutral-8: #94948d;
   --neutral-9: #EDEDE9;
   --white: #FFFFFF;
   --black: #000000;
@@ -383,12 +383,11 @@
   --yellow: #FFC76B;
 }
 :root {
-  --bg: url('../../assets/backgrounds/futuristic-city.png');
   --page-margin: 8vmin;
   --page-width: 1440px;
   --entry-width: 95ch;
   --navbar-height: 4rem;
-  --border-radius: 3px;
+  --border-radius: 1rem;
   --cards-gap: 1rem;
   --featured-image-height: 40vmin;
   --gallery-gap: 0.5rem;
@@ -771,9 +770,12 @@ hr.separator--dot::before {
 [type=button],
 [type=submit],
 button {
-  background: linear-gradient(to bottom, oklch(0.6653 0.2227 260), oklch(0.4724 0.1604 260));
+  background: linear-gradient(to bottom, oklch(0.534 0.2227 260), oklch(0.26 0.1604 260));
+  background-origin: border-box;
   box-shadow: 0 8px 20px -3px oklch(from #000 l c h / 0.12);
-  border: 1px solid oklch(0.4724 0.1604 260);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* border: 1px solid oklch(0.4724 0.1604 @hue); */
+  border-radius: 0.5rem;
   color: #fff;
   cursor: pointer;
   display: inline-flex;
@@ -802,7 +804,7 @@ button {
 [type=submit]:hover,
 button:hover {
   color: #fff;
-  background: linear-gradient(to bottom, oklch(0.8198 0.2429 260), oklch(0.6172 0.2099 260));
+  background: linear-gradient(to bottom, oklch(0.5198 0.2429 260), oklch(0.6 0.2099 260));
   box-shadow: 0 12px 20px 0 oklch(from #000 l c h / 0.12);
   text-decoration: none;
 }
@@ -822,9 +824,12 @@ button:disabled {
   cursor: not-allowed;
 }
 .btn-external {
-  background: linear-gradient(to bottom, oklch(0.6653 0.2227 142.5), oklch(0.4724 0.1604 142.5));
+  background: linear-gradient(to bottom, oklch(0.534 0.2227 142.5), oklch(0.26 0.1604 142.5));
+  background-origin: border-box;
   box-shadow: 0 8px 20px -3px oklch(from #000 l c h / 0.12);
-  border: 1px solid oklch(0.4724 0.1604 142.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* border: 1px solid oklch(0.4724 0.1604 @hue); */
+  border-radius: 0.5rem;
   color: #fff;
   cursor: pointer;
   display: inline-flex;
@@ -847,7 +852,7 @@ button:disabled {
 }
 .btn-external:hover {
   color: #fff;
-  background: linear-gradient(to bottom, oklch(0.8198 0.2429 142.5), oklch(0.6172 0.2099 142.5));
+  background: linear-gradient(to bottom, oklch(0.5198 0.2429 142.5), oklch(0.6 0.2099 142.5));
   box-shadow: 0 12px 20px 0 oklch(from #000 l c h / 0.12);
   text-decoration: none;
 }
@@ -1056,33 +1061,40 @@ textarea {
   display: flex;
   height: var(--navbar-height);
   position: fixed;
-  top: 0px;
+  top: 10px;
   /* background: linear-gradient(to bottom, #1952a6, #123f83);
 	border-bottom: 2px solid #0a2246; */
   padding-left: 1.5rem !important;
   padding-right: 1.5rem !important;
-  width: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
   z-index: 999;
+  border-radius: 99rem;
+  background: rgba(0, 0, 0, 0.2);
+  /* &.scrolled { */
+  /* } */
 }
 .site-header::before,
 .site-header::after {
   content: '';
   position: absolute;
   inset: 0;
-  mask-image: linear-gradient(to bottom, black 75%, transparent);
-  z-index: -1;
+  /* mask-image: linear-gradient(to bottom, black 75%, transparent);
+		z-index: -1; */
+  border-radius: inherit;
 }
 .site-header::before {
-  background: transparent;
-  opacity: 0.1;
+  /* background: transparent;
+		opacity: 0.1; */
   transition: 0.5s background, 0.5s opacity;
 }
 .site-header::after {
-  opacity: 0;
-  backdrop-filter: blur(0);
+  /* opacity: 0;
+		backdrop-filter: blur(0); */
   transition: 0.5s backdrop-filter, 0.5s opacity;
 }
-.site-header.scrolled::before {
+.site-header::before {
   /* frosted glass texture found the website you'd least expect; thank you https://www.microsoft.com/en-us/edge/welcome ! */
   background: url('../../assets/backgrounds/frosted-texture.png');
   background-repeat: repeat;
@@ -1090,7 +1102,7 @@ textarea {
   opacity: 0.1;
   z-index: -1;
 }
-.site-header.scrolled::after {
+.site-header::after {
   opacity: 1;
   backdrop-filter: blur(14px);
   z-index: -2;
@@ -1098,19 +1110,13 @@ textarea {
 .logo {
   order: 1;
   color: var(--neutral-9) !important;
-  font-family: var(--font-logo);
-  font-variation-settings: "wght" var(--font-weight-bold);
-  font-size: 1.42382813rem;
   line-height: 1;
-  margin-right: auto;
+  margin-left: 10px;
+  /* because navbar items have 10px padding */
+  margin-right: 1rem;
   white-space: nowrap;
-  height: 60%;
+  height: 65%;
   aspect-ratio: 1;
-}
-@media all and (max-width: 74.9375em) {
-  .logo {
-    text-align: center;
-  }
 }
 .logo > img {
   height: 100%;
@@ -1244,27 +1250,33 @@ textarea {
   font-weight: bold;
   font-family: var(--font-menu);
   line-height: var(--line-height);
-  padding: 0;
   position: relative;
   white-space: nowrap;
+  padding: 0!important;
 }
 .navbar .navbar__menu li a,
 .navbar .navbar__menu li span[aria-haspopup=true] {
   color: #fff;
-  padding: 0px 10px;
+  padding: 8px 10px;
+  border-radius: 99rem;
+  font-weight: 600;
   transition: all 0.24s ease-out;
 }
 .navbar .navbar__menu li a:hover,
 .navbar .navbar__menu li span[aria-haspopup=true]:hover,
 .navbar .navbar__menu li a:focus-within,
 .navbar .navbar__menu li span[aria-haspopup=true]:focus-within {
-  text-decoration: underline;
+  text-decoration: none!important;
+  background: rgba(255, 255, 255, 0.1);
 }
 .navbar .navbar__menu li span {
   color: var(--neutral-9);
   cursor: default;
   display: block;
   padding: 0 0.5rem;
+}
+.navbar .navbar__menu li:last-child span {
+  padding-right: 0;
 }
 .navbar .navbar__menu li.active {
   opacity: 0.5;
@@ -1473,8 +1485,8 @@ textarea {
 }
 .container {
   /* thank you stella sora wiki! https://stellasora.miraheze.org */
-  background-size: 40px 40px;
-  background-image: linear-gradient(to right, #7070e00a 1px, transparent 1px), linear-gradient(to bottom, #7070e00a 1px, transparent 1px);
+  /* background-size: 40px 40px;
+	background-image: linear-gradient(to right, #7070e00a 1px, transparent 1px), linear-gradient(to bottom, #7070e00a 1px, transparent 1px); */
   box-sizing: content-box;
   overflow-wrap: break-word;
 }
@@ -2170,75 +2182,20 @@ body:not(.toc-enabled) .content__inner {
 .page--error__btn {
   margin-top: calc(var(--baseline) * 2) !important;
 }
-.page--search form {
-  align-items: flex-start;
-  display: flex;
-  flex-wrap: wrap;
-}
-@media all and (max-width: 37.4375em) {
-  .page--search form input {
-    margin-bottom: calc(var(--baseline) * 2);
-  }
-}
-@media all and (min-width: 20em) {
-  .page--search form input {
-    flex: 1 0 auto;
-    margin-right: calc(var(--baseline) * 2);
-  }
-}
-@media all and (max-width: 37.4375em) {
-  .page--search form button {
-    width: 100%;
-  }
-}
-.subpages {
-  border-top: 1px solid var(--neutral-2);
-  margin-top: var(--magic-number);
-}
-.subpages .subpages__list {
-  list-style: initial;
-  margin-left: 2ch;
-}
-.subpages .subpages__list ul {
-  list-style: initial;
-  margin: 0 0 0 2ch;
-}
-.subpages .subpages__list li {
-  padding: 0 0 0 1ch;
-}
-.align-left {
-  text-align: left;
-}
 .align-right {
   text-align: right;
 }
 .align-center {
   text-align: center;
 }
-.align-justify {
-  text-align: justify;
-}
 .msg {
   background: linear-gradient(to bottom, var(--primary-5), var(--primary-1));
-  border: 1px solid var(--primary-5);
+  background-origin: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius);
   font-size: 0.88888889rem;
   padding: calc(var(--baseline) * 5) calc(var(--baseline) * 5);
 }
-/* .msg--highlight {
-	border-color: var(--yellow)
-}
-
-.msg--info {
-	border-color: var(--blue)
-}
-
-.msg--success {
-	border-color: var(--green)
-}
-
-.msg--warning {
-	border-color: var(--red)
-} */
 .dropcap:first-letter {
   float: left;
   font-family: var(--font-heading);
@@ -2246,38 +2203,6 @@ body:not(.toc-enabled) .content__inner {
   line-height: 0.7;
   margin-right: calc(var(--baseline) * 2);
   padding: calc(var(--baseline) * 2) calc(var(--baseline) * 2) calc(var(--baseline) * 2) 0;
-}
-.pec-wrapper {
-  height: 100%;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: 100%;
-}
-.pec-overlay {
-  align-items: center;
-  background-color: var(--neutral-2);
-  font-size: 14px;
-  display: none;
-  height: inherit;
-  justify-content: center;
-  line-height: 1.4;
-  padding: 1rem;
-  position: relative;
-  text-align: center;
-}
-@media all and (min-width: 37.5em) {
-  .pec-overlay {
-    font-size: 16px;
-    line-height: var(--line-height);
-    padding: 1rem 2rem;
-  }
-}
-.pec-overlay.is-active {
-  display: flex;
-}
-.pec-overlay-inner p {
-  margin: 0 0 1rem;
 }
 .is-img-loading {
   overflow: hidden;
@@ -2731,6 +2656,7 @@ img.is-loaded {
 }
 .flex-container.plain-simple-divs > div {
   background: oklch(from var(--neutral-2) l c h / 60%);
+  border-radius: var(--border-radius);
   padding: 2rem;
   min-width: 35%;
 }
@@ -2761,21 +2687,23 @@ img.is-loaded {
 }
 .secondary-container {
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(to bottom, oklch(from var(--primary-1) l c h / 60%), var(--primary-1));
+  background: linear-gradient(in oklch to right, oklch(from var(--secondary-5) l c h / 60%), var(--primary-1));
+  background-origin: border-box;
   position: relative;
   overflow: hidden;
   padding: 2rem;
+  border-radius: var(--border-radius);
 }
 .secondary-container::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: url(../../assets/backgrounds/day-sky.png);
-  background-size: cover;
-  background-position: center;
+  /* background: url(../../assets/backgrounds/day-sky.png);
+		background-size: cover;
+		background-position: center; 
+		filter: blur(2px);
+		transform: scale(1.1); */
   border-radius: inherit;
-  filter: blur(2px);
-  transform: scale(1.1);
   z-index: -1;
 }
 .secondary-container > h2 {
@@ -2837,8 +2765,8 @@ img.is-loaded {
   }
 }
 .project-container {
-  background: oklch(from var(--neutral-2) l c h / 60%);
-  backdrop-filter: blur(10px);
+  background: oklch(from var(--neutral-1) l c h / 60%);
+  border-radius: var(--border-radius);
   padding: 2rem;
   min-width: 35%;
   font-size: medium;
