@@ -105,12 +105,12 @@
 	--page-margin: 8vmin;
 	--page-width: 1440px;
 	--entry-width: 95ch;
-	--navbar-height: 4rem;
+	--navbar-height: 3.5rem;
 	--border-radius: 1rem;
 	--cards-gap: 1rem;
 	--featured-image-height: 40vmin;
 	--gallery-gap: 0.5rem;
-	--magic-number: 4rem;
+	--magic-number: 7rem;
 	--baseline: .25rem;
 	--font-body: 'Instrument Sans', sans-serif;
 	--font-heading: 'Bricolage Grotesque', serif;
@@ -766,17 +766,18 @@ textarea {
 	display: flex;
 	height: var(--navbar-height);
 	position: fixed;
-	top: 10px;
+	top: 32px;
 	/* background: linear-gradient(to bottom, #1952a6, #123f83);
 	border-bottom: 2px solid #0a2246; */
-	padding-left: 1.5rem !important;
-	padding-right: 1.5rem !important;
+	padding-left: 1rem !important;
+	padding-right: 1rem !important;
 	left: 50%;
     transform: translateX(-50%);
 	width: max-content;
 	z-index: 999;
 	border-radius: 99rem;
 	background: rgba(0, 0, 0, 0.2);
+	border: 1px solid rgba(255, 255, 255, 0.2);
 
 	&::before,
 	&::after {
@@ -812,7 +813,7 @@ textarea {
 
 		&::after {
 			opacity: 1;
-			backdrop-filter: blur(14px);
+			backdrop-filter: blur(14px) saturate(1.5);
 			z-index: -2;
 		}
 	/* } */
@@ -823,9 +824,9 @@ textarea {
 	color: var(--neutral-9) !important;
 	line-height: 1;
 	margin-left: 10px; /* because navbar items have 10px padding */
-	margin-right: 1rem;
+	margin-right: 2rem;
 	white-space: nowrap;
-	height: 65%;
+	height: 60%;
 	aspect-ratio: 1;
 
 	&>img {
@@ -863,7 +864,7 @@ textarea {
 
 		& li {
 			display: block;
-			font-size: 16px;
+			font-size: 14px;
 			font-weight: bold;
 			font-family: var(--font-menu);
 			line-height: var(--line-height);
